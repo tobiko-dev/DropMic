@@ -119,6 +119,14 @@ c++ -std=c++17 tests/TimelineTest.cpp -o timeline-test
 ./timeline-test
 ```
 
+the [buffer check](tools/check-buffer/ClipTests.csproj) runs with the .NET 10 SDK on any supported host and exercises ring-buffer wraparound, odd-sized decoder writes, EOF silence, cancellation and gain
+
+```sh
+dotnet run --project tools/check-buffer/ClipTests.csproj -c Release
+```
+
+to repeat the media-probe checks as well, pass the media-tools directory containing `ffprobe.exe` and the `CaptureCheck/Clips` directory from the kit after `--`
+
 on Windows, build `tests/DropMicCheck.csproj` in Release and copy its output beside the installed player files in a writable test directory
 
 generate the fixtures with a full FFmpeg installation on `PATH` or use `CaptureCheck/Clips` from the developer ZIP

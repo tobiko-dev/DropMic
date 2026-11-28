@@ -6,6 +6,8 @@ drop a song or a video here and it plays through the mic your game, call, or rec
 
 ![DropMic playing a FLAC through its own microphone, with an MP3 queued to play next](assets/screenshots/playing-with-queue.png)
 
+*shown here with DropMic's own driver*
+
 ## your first clip
 
 1. open the installer, start DropMic and choose **Set up VAC Lite…** once
