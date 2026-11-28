@@ -1,0 +1,65 @@
+DropMic 0.1.0 — Windows 11 x64 validation
+
+Build and media checks
+* The .NET Framework 4.8 player and independent WASAPI recorder built without warnings.
+* Native Windows FFmpeg decoded thirteen test files: AAC, FLAC, AVI, M4A, MP3, MOV,
+  a renamed MP3, Ogg Vorbis, WebM, two-track MKV, MP4, Opus and WAV. Each decoded
+  stream contained its expected tone. The packaged C# reader also selected the
+  marked default MKV soundtrack, diagnosed a video-only file, and decoded a file
+  with a mixed Korean/Japanese filename, spaces and an ampersand.
+* The portable frame-history test covered the 40 ms delay, first and last frames,
+  silence, wrapping, independent reads and long-running clocks. The player buffer
+  test covered partial reads, backpressure, gain, cancellation and EOF silence.
+* Microsoft's Inf2Cat generated the custom x64 driver catalog with zero errors
+  and zero warnings. The development-signed catalog was checked against the kernel
+  binary and INF. Its certificate is specific to this development build.
+* The official Lite archive is pinned to SHA-256
+  1ed42a7e763bf6237438fb62191ae88b2922f014b37658b29d7801d72c9d5357.
+  Its x64 driver matched the Microsoft Windows Hardware Compatibility Publisher
+  catalog. The signing chain and certificate revocation list were verified.
+* Both installer archives were extracted and checked against their built payloads.
+
+Windows installation and independent microphone recording
+* The personal installer ran under a regular Windows desktop account. Its player,
+  decoder, and original VAC Lite ZIP matched their shipped files byte for byte.
+* Normal Windows driver signing enforcement rejected the development certificate
+  (device Code 52). The installer rolled back the new device registration.
+* In a separate test-signed Windows boot, the rebuilt kernel driver linked with
+  Microsoft Visual Studio 2022 link.exe and the WDK libraries loaded successfully.
+  Windows PnP reported ROOT\DROPMICAUDIO\0000 as Started. The native installer
+  completed successfully over the existing installation.
+* Windows listed the native recording device as Microphone (DropMic Audio). An
+  independent WASAPI recorder opened it while DropMic was running normally.
+  Windows delivered the MP3 through an OLE file drop onto the actual player. MP4
+  and multitrack MKV arrived through a second invocation. The capture contained,
+  in order, 27, 44 and 45 separate 20 ms windows at the test frequencies of 440,
+  733 and 1199 Hz. The recording contained both MP3 boundary markers and the
+  marked default MKV track. Captured silence between drops and after playback,
+  and Pause, Resume and Stop with a queued file, all passed.
+* The signed Virtual Audio Cable 4.71 evaluation edition installed in the VM.
+  In a separate sustained-tone capture, a receiver recorded 48 kHz stereo on
+  Line 1 (Virtual Audio Cable). It measured 13.16 seconds of clean 1750 Hz audio
+  across a 13.96-second span from the 14-second FLAC test file. These figures
+  describe this emulated Windows run. The shipped Lite edition was validated
+  by archive hash and driver signature. The evaluation edition was used for
+  runtime testing under the vendor's terms.
+
+* On a fresh Windows 11 boot with normal driver signing enforcement, Windows
+  started both Line 1 evaluation endpoints and rejected the development-signed
+  DropMic driver with Code 52. The final personal installer upgraded the player
+  under a normal desktop account and the installed EXE matched the packaged EXE.
+  The WASAPI recorder received the player’s actual OLE MP3 drop and subsequent
+  MP4/MKV shortcut submission, with 32, 44 and 45 twenty-millisecond windows at
+  the expected frequencies. The MKV interval contained zero windows at the
+  distractor frequency. Boundary markers, idle silence, Pause, Resume and
+  Stop with a pending clip passed. Each shortcut process acknowledged its files
+  and exited successfully. The desktop test used the vendor’s evaluation edition.
+
+* The final player also passed the same end-to-end recording check with its own
+  Microphone (DropMic Audio) in test-signed Windows. The independent recorder
+  measured 32, 43 and 44 twenty-millisecond windows at 440, 733 and 1199 Hz in
+  order and zero at 270 Hz during the MKV. Both MP3 boundary markers, idle
+  silence, shortcut submission, Pause, Resume and Stop with a pending file passed.
+
+Windows environment: Windows 11 IoT Enterprise LTSC x64, build 26100.1742, in a
+disposable local VM. Test clips were generated for this project.

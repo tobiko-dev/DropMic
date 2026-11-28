@@ -1,0 +1,14 @@
+DropMic 0.1 · Windows x64
+
+The driver contains modifications to Microsoft's Simple Audio Sample from Windows-driver-samples, commit d49bb7d72f3651952b2b6e4ad28d14fe2247eb69. Its source is licensed under the Microsoft Public License. See Microsoft-MS-PL.txt.
+https://github.com/microsoft/Windows-driver-samples/tree/d49bb7d72f3651952b2b6e4ad28d14fe2247eb69/audio/simpleaudiosample
+
+The player uses NAudio.Core and NAudio.Wasapi 2.2.1 by Mark Heath and contributors. See NAudio-MIT.txt.
+https://github.com/naudio/NAudio/tree/v2.2.1
+
+The two FFmpeg tools were built from the unmodified FFmpeg 8.1.3 source release, LGPL 2.1 or later. GPL, nonfree and external codec-library options are disabled. The corresponding source and build settings accompany this distribution in the source folder. The tools run as separate programs.
+https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz
+
+The personal Windows player includes Eugene Muzychenko's original VAC 4.71 Lite archive. It is offered for personal, noncommercial home use under its own license, included in vac471lite.zip. An existing business-licensed VAC installation can supply the same Line 1 route. The driver and its setup remain the vendor's original files.
+https://vac.muzychenko.net/en/download.htm
+https://vac.muzychenko.net/en/license.txt

@@ -1,0 +1,27 @@
+DropMic for Windows 11 x64
+
+1. Open DropMic from Start. Select Set up VAC Lite. The original vendor installer
+   asks for administrator approval to create the recording device.
+2. In your call, game or recorder, choose Line 1 (Virtual Audio Cable) as the
+   microphone/input. Keep your usual speakers or headphones as the Windows output.
+3. Drop an MP3, MP4, MKV or another local audio/video file into DropMic. The first
+   file starts immediately. Drop several to play them in order. You can also use
+   Browse or drop files onto the DropMic application shortcut.
+4. Pause and Resume keep your position. Stop silences playback and clears the
+   queue. Volume changes the audio level the receiving app hears.
+
+VAC Lite 4.71 is free for personal, noncommercial home use. For commercial
+use the player also recognizes Line 1 of a business-licensed Virtual Audio
+Cable installation. To read the terms, see license.txt in the original ZIP
+in the Microphone folder or https://vac.muzychenko.net/en/license.txt .
+
+A video needs a decodable audio track. DropMic uses the default audio track,
+then the first audio track when no default is marked. Files stay on your PC.
+
+If an app was open before you installed the device, reopen its microphone list.
+In DropMic, choose Check microphone to retry held files. For music in a voice
+chat, the receiving application's noise suppression can affect what others hear.
+
+Uninstall the player from Windows Settings > Apps. Virtual Audio Cable has
+its own uninstaller. On a configured driver test PC, the DropMic driver option
+selects the independent microphone from the accompanying developer kit.

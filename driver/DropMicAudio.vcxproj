@@ -1,0 +1,11 @@
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{00418813-1FAF-4CD5-B12B-8639334BEC31}</ProjectGuid><RootNamespace>DropMicAudio</RootNamespace><WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+  <PropertyGroup Label="Configuration"><ConfigurationType>Driver</ConfigurationType><DriverType>KMDF</DriverType><PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR><KMDF_VERSION_MINOR>31</KMDF_VERSION_MINOR><TargetVersion>Windows10</TargetVersion><DriverTargetPlatform>Desktop</DriverTargetPlatform></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  <PropertyGroup><TargetName>DropMicAudio</TargetName><EnableInf2cat>false</EnableInf2cat><SignMode>Off</SignMode></PropertyGroup>
+  <ItemDefinitionGroup><ClCompile><LanguageStandard>stdcpp17</LanguageStandard><AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Base;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>PC_IMPLEMENTATION;_NEW_DELETE_OPERATORS_;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions><ExceptionHandling>false</ExceptionHandling><RuntimeTypeInfo>false</RuntimeTypeInfo><TreatWarningAsError>false</TreatWarningAsError></ClCompile><Link><AdditionalDependencies>portcls.lib;stdunk.lib;ksguid.lib;libcntpr.lib;%(AdditionalDependencies)</AdditionalDependencies></Link></ItemDefinitionGroup>
+  <ItemGroup><ResourceCompile Include="Version.rc"/><ClCompile Include="Bridge.cpp"/><ClCompile Include="Base\*.cpp"/><ClInclude Include="Bridge.h"/><ClInclude Include="Base\*.h"/><None Include="DropMicAudio.inf"/></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+</Project>
